@@ -121,7 +121,7 @@ select, input[type=text], .song-dur {
 .songs li { display: flex; gap: 8px; align-items: center; }
 .song-go { flex: 1; text-align: left; background: none; border: 0; padding: 6px 0; cursor: pointer; font-weight: 600; }
 .song-go:hover { color: var(--accent-2); }
-.song-dur { width: 76px; text-align: center; font-variant-numeric: tabular-nums; }
+.song-dur { text-align: center; font-variant-numeric: tabular-nums; }
 .total { margin: 0; color: var(--ui-muted); }
 .presets, .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .upreset { display: inline-flex; align-items: center; }
@@ -320,3 +320,19 @@ body.remote-mode { background: #0b0c0f; overscroll-behavior: none; }
 }
 .rc-pad.on { border-color: var(--accent); color: #fff; }
 .rc-start { background: var(--accent); border-color: var(--accent); }
+
+/* ---------- velocidade por música */
+.songs-head, .songs li { display: grid; grid-template-columns: minmax(0, 1fr) 92px 78px; gap: 8px; align-items: center; }
+.songs-head { margin-left: 22px; color: var(--ui-muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.songs-head span:not(:first-child) { text-align: center; }
+.song-name { display: flex; flex-direction: column; min-width: 0; }
+.song-go { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.song-est { color: var(--ui-muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.song-col { display: flex; align-items: center; gap: 4px; transition: opacity .15s; }
+.song-col small { color: var(--ui-muted); font-size: 11px; }
+.song-spd { width: 100%; min-width: 0; text-align: center; font-variant-numeric: tabular-nums; }
+.song-spd, .song-dur { background: var(--ui-panel-2); border: 1px solid var(--ui-line); border-radius: 8px; padding: 6px 4px; }
+.song-dur { width: 100%; }
+.songs.mode-speed .song-col, .songs.mode-perSong .song-col-dur, .songs.mode-duration .song-col-spd { opacity: .4; }
+.songs.mode-perSong .song-col-spd, .songs.mode-duration .song-col-dur { opacity: 1; }
+.songs.mode-perSong .song-col-spd .song-spd, .songs.mode-duration .song-col-dur .song-dur { border-color: var(--accent); }

@@ -19,6 +19,8 @@ export interface Section {
   title: string;
   /** Duração alvo em segundos (modo duração por música). 0 = usar velocidade padrão */
   duration: number;
+  /** Velocidade própria da música em linhas por minuto. 0/ausente = usa a velocidade padrão */
+  speed?: number;
 }
 
 export interface Script {

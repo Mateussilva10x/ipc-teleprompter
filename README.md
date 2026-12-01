@@ -24,12 +24,21 @@ Tudo roda no navegador — o PDF não é enviado para nenhum servidor.
 ### Configurações
 | Aba | Opções |
 | --- | --- |
-| **Rolagem** | Velocidade (linhas/min) **ou duração por música (mm:ss)**, passo de ajuste, contagem regressiva, partida suave, pausar entre músicas, repetir |
+| **Rolagem** | Modo **velocidade única**, **velocidade por música (linhas/min)** ou **duração por música (mm:ss)**; passo de ajuste, contagem regressiva, partida suave, pausar entre músicas, repetir |
 | **Texto** | Linhas visíveis na tela, mín. de caracteres por linha (celular), espaçamento, espaço entre estrofes, fonte, negrito, MAIÚSCULAS, contorno, espaçamento de letras, largura, alinhamento, títulos |
 | **Cores** | Usar cores do PDF, contraste automático, fundo, cor do “preto”, **legenda por cor** (nomear, trocar cor, esmaecer ou ocultar uma voz) |
 | **Tela** | Marcador de leitura (seta, linha, faixa), posição e cor, esmaecer linhas lidas, degradê nas bordas, **espelhar** horizontal/vertical, barra de progresso, relógio, cronômetro/tempo restante, manter tela acesa |
 | **Músicas** | Lista de músicas com salto rápido e duração de cada uma |
 | **Presets** | Jornal, Coral/Cantata, Palco, Papel, Espelho + presets próprios; exportar/importar configurações |
+
+### Velocidade de cada música
+Em um PDF com várias músicas, cada uma pode rolar na sua própria velocidade:
+1. Abra a aba **Músicas** e escolha o modo **Velocidade por música**.
+2. Digite a velocidade (linhas por minuto) de cada música. Campo vazio = velocidade padrão, definida na aba **Rolagem**. A lista mostra o tempo estimado de cada música.
+3. Na exibição, a velocidade muda sozinha quando a leitura passa de uma música para a próxima, com uma transição suave.
+4. Durante a exibição, **↑/↓** (ou **+/−** no controle do celular) ajustam só a música atual, e o valor fica salvo nela.
+
+Os botões **Mesma velocidade para todas…** e **Limpar velocidades** ajudam a começar. As velocidades ficam guardadas por título de música e são mantidas ao reimportar o PDF. Se preferir pensar em tempo, o modo **Duração por música** calcula a velocidade para terminar cada música em mm:ss.
 
 ### Atalhos de teclado (funcionam com pedais/controles Bluetooth)
 `Espaço` play/pausa · `↑/↓` velocidade · `←/→` linha · `PgUp/PgDn` estrofe · `N/P` música ·

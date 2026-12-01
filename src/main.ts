@@ -105,8 +105,12 @@ async function importData(buf: Uint8Array, name: string) {
     if (!s.elements.length) throw new Error('Nenhum texto encontrado (o PDF pode ser uma imagem escaneada).');
     // mantém durações de músicas com o mesmo título
     if (script) {
-      const prev = new Map(script.sections.map((x) => [x.title, x.duration]));
-      s.sections.forEach((sec) => (sec.duration = prev.get(sec.title) ?? 0));
+      const prev = new Map(script.sections.map((x) => [x.title, x]));
+      s.sections.forEach((sec) => {
+        const old = prev.get(sec.title);
+        sec.duration = old?.duration ?? 0;
+        sec.speed = old?.speed ?? 0;
+      });
     }
     script = s;
     saveScript();
@@ -197,11 +201,20 @@ type Field =
   | { k: keyof Settings; t: 'color'; label: string }
   | { k: keyof Settings; t: 'select'; label: string; options: { label: string; value: string }[] };
 
+const SPEED_MODE_FIELD: Field = {
+  k: 'speedMode', t: 'select', label: 'Modo de rolagem',
+  options: [
+    { label: 'Velocidade única', value: 'speed' },
+    { label: 'Velocidade por música', value: 'perSong' },
+    { label: 'Duração por música', value: 'duration' },
+  ],
+};
+
 const TABS: { id: string; label: string; fields: Field[] }[] = [
   {
     id: 'scroll', label: 'Rolagem', fields: [
-      { k: 'speedMode', t: 'select', label: 'Modo de rolagem', options: [{ label: 'Velocidade constante (linhas/min)', value: 'speed' }, { label: 'Duração por música (mm:ss)', value: 'duration' }] },
-      { k: 'linesPerMinute', t: 'range', label: 'Velocidade', min: 2, max: 240, step: 1, unit: ' linhas/min' },
+      SPEED_MODE_FIELD,
+      { k: 'linesPerMinute', t: 'range', label: 'Velocidade padrão', min: 2, max: 240, step: 1, unit: ' linhas/min' },
       { k: 'speedStep', t: 'range', label: 'Passo do ajuste de velocidade', min: 1, max: 20, step: 1, unit: ' l/min' },
       { k: 'countdown', t: 'range', label: 'Contagem regressiva', min: 0, max: 10, step: 1, unit: ' s' },
       { k: 'smoothStart', t: 'check', label: 'Partida suave (acelera gradualmente)' },
@@ -290,7 +303,8 @@ function tabBody(id: string): string {
   if (tab) {
     let html = tab.fields.map(fieldHtml).join('');
     if (id === 'colors') html += colorLegend();
-    if (id === 'scroll' && settings.speedMode === 'duration') html += `<p class="hint">Defina a duração de cada música na aba <b>Músicas</b>. Músicas sem duração usam a velocidade acima.</p>`;
+    if (id === 'scroll' && settings.speedMode === 'duration') html += `<p class="hint">Defina a duração de cada música na aba <b>Músicas</b>. Músicas sem duração usam a velocidade padrão.</p>`;
+    if (id === 'scroll' && settings.speedMode === 'perSong') html += `<p class="hint">Defina a velocidade de cada música na aba <b>Músicas</b>. Músicas sem velocidade própria usam a velocidade padrão acima.</p>`;
     return html;
   }
   if (id === 'songs') return songsTab();
@@ -321,14 +335,50 @@ function colorLegend() {
 
 function songsTab() {
   if (!script) return '';
-  return `<p class="hint">Clique no nome para ir até a música. No modo <b>Duração por música</b>, a velocidade é calculada para terminar a música no tempo definido (mm:ss).</p>
-  <ol class="songs">${script.sections
+  const mode = settings.speedMode;
+  const hints: Record<string, string> = {
+    speed: 'Todas as músicas rolam na mesma velocidade. Escolha <b>Velocidade por música</b> acima para definir uma velocidade para cada uma.',
+    perSong: `Digite a velocidade de cada música em linhas por minuto. Campo vazio = velocidade padrão (${settings.linesPerMinute} l/min). Durante a exibição, ↑/↓ (ou + e − no celular) ajustam a música atual e o valor fica salvo.`,
+    duration: 'Digite quanto tempo (mm:ss) cada música deve durar. A velocidade é calculada para terminar no tempo definido.',
+  };
+  const p = live ?? preview;
+  return `${fieldHtml(SPEED_MODE_FIELD)}
+  <p class="hint">${hints[mode]} Clique no nome para ir até a música.</p>
+  <div class="songs-head"><span>Música</span><span>Velocidade</span><span>Duração</span></div>
+  <ol class="songs mode-${mode}">${script.sections
     .map(
-      (s, i) => `<li data-i="${i}"><button class="song-go">${esc(s.title || 'Música ' + (i + 1))}</button>
-      <input class="song-dur" inputmode="numeric" placeholder="mm:ss" value="${s.duration ? fmtTime(s.duration) : ''}" aria-label="Duração"></li>`,
+      (s, i) => `<li data-i="${i}">
+      <div class="song-name"><button class="song-go">${esc(s.title || 'Música ' + (i + 1))}</button><small class="song-est">${p ? '≈ ' + fmtTime(p.estimateSeconds(i)) : ''}</small></div>
+      <span class="song-col song-col-spd"><input class="song-spd" type="number" inputmode="decimal" min="2" max="240" step="1" placeholder="${settings.linesPerMinute}" value="${s.speed || ''}" aria-label="Velocidade em linhas por minuto"><small>l/min</small></span>
+      <span class="song-col song-col-dur"><input class="song-dur" inputmode="numeric" placeholder="mm:ss" value="${s.duration ? fmtTime(s.duration) : ''}" aria-label="Duração"></span></li>`,
     )
     .join('')}</ol>
+  <div class="row">
+    <button class="btn small ghost spd-all">Mesma velocidade para todas…</button>
+    <button class="btn small ghost spd-clear">Limpar velocidades</button>
+  </div>
   <p class="total">Duração total definida: <b>${fmtTime(script.sections.reduce((a, s) => a + s.duration, 0))}</b></p>`;
+}
+
+/** Atualiza os campos e as estimativas da lista de músicas sem recriar o painel. */
+function syncSongInputs() {
+  if (!script) return;
+  const p = live ?? preview;
+  document.querySelectorAll<HTMLElement>('.songs li').forEach((li) => {
+    const i = +li.dataset.i!;
+    const sec = script!.sections[i];
+    if (!sec) return;
+    const spd = li.querySelector('.song-spd') as HTMLInputElement | null;
+    if (spd && document.activeElement !== spd) spd.value = sec.speed ? String(sec.speed) : '';
+    const est = li.querySelector('.song-est');
+    if (est && p) est.textContent = '≈ ' + fmtTime(p.estimateSeconds(i));
+  });
+  const total = document.querySelector('.songs ~ .total b');
+  if (total) total.textContent = fmtTime(script.sections.reduce((a, s) => a + s.duration, 0));
+}
+
+function clampSpeed(v: number) {
+  return Math.max(2, Math.min(240, Math.round(v)));
 }
 
 function presetsTab() {
@@ -346,7 +396,7 @@ function presetsTab() {
 function keysTab() {
   const rows: [string, string][] = [
     ['Espaço / Enter / clique', 'Iniciar / pausar'],
-    ['↑ / ↓', 'Velocidade + / −'],
+    ['↑ / ↓', 'Velocidade + / − (no modo por música, ajusta a música atual e salva)'],
     ['← / →', 'Linha anterior / próxima'],
     ['PgUp / PgDn', 'Estrofe anterior / próxima'],
     ['N / P', 'Próxima / anterior música'],
@@ -417,6 +467,16 @@ function bindSettings(root: HTMLElement, onTab?: () => void) {
   root.querySelectorAll<HTMLElement>('.songs li').forEach((li) => {
     const i = +li.dataset.i!;
     ($('.song-go', li) as HTMLElement).onclick = () => (live ?? preview)?.jumpToSection(i);
+    const spd = $('.song-spd', li) as HTMLInputElement;
+    spd.onchange = () => {
+      if (!script) return;
+      const n = parseFloat(spd.value.replace(',', '.'));
+      script.sections[i].speed = isFinite(n) && n > 0 ? clampSpeed(n) : 0;
+      spd.value = script.sections[i].speed ? String(script.sections[i].speed) : '';
+      saveScript();
+      (live ?? preview)?.update(true);
+      syncSongInputs();
+    };
     ($('.song-dur', li) as HTMLInputElement).onchange = (e) => {
       if (!script) return;
       const v = (e.target as HTMLInputElement).value;
@@ -424,10 +484,35 @@ function bindSettings(root: HTMLElement, onTab?: () => void) {
       (e.target as HTMLInputElement).value = script.sections[i].duration ? fmtTime(script.sections[i].duration) : '';
       saveScript();
       channel?.postMessage({ type: 'script', script });
-      const total = root.querySelector('.total b');
-      if (total) total.textContent = fmtTime(script.sections.reduce((a, s) => a + s.duration, 0));
+      (live ?? preview)?.update(true);
+      syncSongInputs();
     };
   });
+  const spdAll = root.querySelector('.spd-all') as HTMLElement | null;
+  if (spdAll)
+    spdAll.onclick = () => {
+      if (!script) return;
+      const v = prompt('Velocidade (linhas por minuto) para todas as músicas:', String(settings.linesPerMinute));
+      const n = v === null ? NaN : parseFloat(v.replace(',', '.'));
+      if (!isFinite(n) || n <= 0) return;
+      script.sections.forEach((s) => (s.speed = clampSpeed(n)));
+      saveScript();
+      (live ?? preview)?.update(true);
+      root.querySelector('.tab-body')!.innerHTML = tabBody(activeTab);
+      bindSettings(root, onTab);
+      toast(`${clampSpeed(n)} l/min em todas as músicas`);
+    };
+  const spdClear = root.querySelector('.spd-clear') as HTMLElement | null;
+  if (spdClear)
+    spdClear.onclick = () => {
+      if (!script) return;
+      script.sections.forEach((s) => (s.speed = 0));
+      saveScript();
+      (live ?? preview)?.update(true);
+      root.querySelector('.tab-body')!.innerHTML = tabBody(activeTab);
+      bindSettings(root, onTab);
+      toast('Velocidades próprias removidas');
+    };
   // presets
   root.querySelectorAll<HTMLElement>('.preset').forEach((b) => {
     b.onclick = () => {
@@ -674,6 +759,17 @@ function startLive(anchor?: Anchor) {
 
 function changeSpeed(dir: 1 | -1) {
   if (!live && !preview) return;
+  if (settings.speedMode === 'perSong' && script) {
+    // ajusta a música atual; a velocidade nova fica salva nela
+    const p = live ?? preview!;
+    const sec = script.sections[p.section];
+    if (!sec) return;
+    sec.speed = clampSpeed((sec.speed || settings.linesPerMinute) + dir * settings.speedStep);
+    saveScript();
+    p.update(true);
+    syncSongInputs();
+    return;
+  }
   if (settings.speedMode === 'duration') {
     const p = live ?? preview!;
     p.speedMul = Math.max(0.2, Math.min(3, +(p.speedMul + dir * 0.05).toFixed(2)));
@@ -688,7 +784,7 @@ function changeSpeed(dir: 1 | -1) {
 function renderHud(wrap: HTMLElement, st: PrompterState) {
   const q = (s: string) => $(s, wrap);
   q('.play').textContent = st.playing || st.countdown ? '⏸' : '▶';
-  q('.speed-val').textContent = settings.speedMode === 'duration' ? `${Math.round(st.lpm)} l/min` : `${settings.linesPerMinute} l/min`;
+  q('.speed-val').textContent = settings.speedMode === 'speed' ? `${settings.linesPerMinute} l/min` : `${Math.round(st.lpm)} l/min`;
   q('.lines-val').textContent = `${settings.visibleLines} linhas`;
   q('.t-elapsed').textContent = settings.showTimer ? '⏱ ' + fmtTime(st.elapsed) : '';
   q('.t-remaining').textContent = settings.showTimer ? '⌛ −' + fmtTime(st.remaining) : '';
@@ -852,7 +948,7 @@ remote.getState = (): RemoteState | null => {
     section: st?.section ?? 0,
     sections: script.sections.map((x) => x.title),
     speedLabel:
-      settings.speedMode === 'duration' && st ? `${Math.round(st.lpm)} l/min` : `${settings.linesPerMinute} l/min`,
+      settings.speedMode !== 'speed' && st ? `${Math.round(st.lpm)} l/min` : `${settings.linesPerMinute} l/min`,
     lines: settings.visibleLines,
     mirror: settings.mirrorH,
     progress: st?.progress ?? 0,

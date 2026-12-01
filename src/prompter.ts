@@ -44,6 +44,7 @@ export class Prompter {
   private markerY = 0;
   playing = false;
   private ramp = 1;
+  private vCur = -1;
   private raf = 0;
   private last = 0;
   private elapsed = 0;
@@ -169,6 +170,7 @@ export class Prompter {
     const fontPx = Math.max(8, Math.min(byHeight, byWidth));
     this.root.style.setProperty('--fs', fontPx + 'px');
     this.lineH = fontPx * this.s.lineHeight;
+    this.vCur = -1;
     this.markerY = (h * this.s.markerPosition) / 100;
     // Primeira linha começa no marcador; espaço livre no final para a última linha chegar nele.
     this.content.style.paddingTop = this.markerY - this.lineH / 2 + 'px';
@@ -227,19 +229,30 @@ export class Prompter {
     this.pos = Math.max(0, Math.min(this.maxPos, this.pos));
   }
 
-  /** Velocidade atual em px/s */
-  private velocity(): number {
+  /** Velocidade (px/s) da música i no modo de rolagem atual */
+  private sectionVelocity(i: number): number {
     const s = this.s;
+    const sec = this.script?.sections[i];
     let lpm = s.linesPerMinute;
-    if (s.speedMode === 'duration' && this.script) {
-      const sec = this.script.sections[this.currentSection];
-      if (sec && sec.duration > 0) {
-        const pxSec = this.sectionHeight(this.currentSection);
-        return (pxSec / sec.duration) * this.speedMul;
-      }
+    if (s.speedMode === 'perSong') {
+      // velocidade própria da música; vazio = velocidade padrão
+      if (sec?.speed && sec.speed > 0) lpm = sec.speed;
+    } else if (s.speedMode === 'duration') {
+      if (sec && sec.duration > 0) return (this.sectionHeight(i) / sec.duration) * this.speedMul;
       lpm *= this.speedMul;
     }
     return (lpm / 60) * this.lineH;
+  }
+
+  /** Velocidade atual em px/s (da música em que o ponto de leitura está) */
+  private velocity(): number {
+    return this.sectionVelocity(this.currentSection);
+  }
+
+  /** Tempo estimado (s) para rolar a música i inteira com a configuração atual */
+  estimateSeconds(i: number) {
+    const v = this.sectionVelocity(i);
+    return v > 0 ? this.sectionHeight(i) / v : 0;
   }
 
   sectionHeight(i: number) {
@@ -261,6 +274,7 @@ export class Prompter {
       else return;
     }
     this.playing = true;
+    this.vCur = -1;
     this.ramp = this.s.smoothStart ? 0 : 1;
     this.loop();
     this.emit();
@@ -324,7 +338,10 @@ export class Prompter {
       } else if (this.playing && !this.dragging) {
         this.ramp = Math.min(1, this.ramp + dt / 1.2);
         const prevSection = this.currentSection;
-        this.pos += this.velocity() * this.ramp * dt;
+        // suaviza a troca de velocidade ao passar de uma música para outra
+        const target = this.velocity();
+        this.vCur = this.vCur < 0 ? target : this.vCur + (target - this.vCur) * (1 - Math.exp(-dt / 0.3));
+        this.pos += this.vCur * this.ramp * dt;
         this.elapsed += dt;
         if (this.pos >= this.maxPos) {
           this.pos = this.maxPos;
@@ -387,15 +404,15 @@ export class Prompter {
   private remainingSeconds() {
     if (!this.script) return 0;
     const s = this.s;
-    if (s.speedMode === 'duration') {
+    if (s.speedMode !== 'speed') {
+      // cada música com a sua velocidade (ou duração)
       let total = 0;
+      const readY = this.readPoint();
       for (let i = this.currentSection; i < this.script.sections.length; i++) {
         const h = this.sectionHeight(i);
         const start = this.tops[this.sectionStarts[i]] ?? 0;
-        const readY = this.readPoint();
         const left = i === this.currentSection ? Math.max(0, start + h - readY) : h;
-        const sec = this.script.sections[i];
-        const v = sec.duration > 0 ? (h / sec.duration) * this.speedMul : (s.linesPerMinute * this.speedMul / 60) * this.lineH;
+        const v = this.sectionVelocity(i);
         total += v > 0 ? left / v : 0;
       }
       return total;

@@ -1,4 +1,4 @@
-export type SpeedMode = 'speed' | 'duration';
+export type SpeedMode = 'speed' | 'perSong' | 'duration';
 export type MarkerStyle = 'arrow' | 'line' | 'band' | 'none';
 export type Align = 'left' | 'center' | 'right';
 
