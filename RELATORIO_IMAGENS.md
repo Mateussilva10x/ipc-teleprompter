@@ -4,7 +4,7 @@ Todas as imagens foram enviadas por você na conversa, na ordem das cenas. Nada 
 
 | # | Arquivo em `assets/images/` | O que é | Dimensões | Uso principal no clipe |
 |---|---|---|---|---|
-| 1 | `shurima/01_shurima_disco_solar_cachoeira.jpg` | Shurima: Disco Solar, o monumento com a cachoeira e uma figura no penhasco | 1280×720 | Intro, versos, refrões, outro |
+| 1 | `shurima/01_shurima_disco_solar_cachoeira.jpg` | Shurima: Disco Solar, o monumento com a cachoeira e uma figura no penhasco | 1280×720 | Introdução, versos, refrões, bridge, outro |
 | 2 | `azir/02_azir.webp` | Azir (splash art) | 1215×717 | Verso 1, refrões, retorno no verso 3 |
 | 3 | `xerath/03_xerath.webp` | Xerath (splash art) | 1215×717 | Queda e escravidão (verso 1), ameaça (versos 2 e 3) |
 | 4 | `nasus/04_nasus.webp` | Nasus (splash art) | 1920×1080 | Verso 2, verso 3, refrão final |
@@ -25,4 +25,4 @@ Todas as imagens foram enviadas por você na conversa, na ordem das cenas. Nada 
 - **Efeitos:** partículas de areia e poeira discretas, e brilho no Disco Solar. Não há efeitos que escondam os personagens.
 
 ## Limite do material
-O clipe tem 4 min 40 s e só 8 imagens. Por isso elas se repetem, em enquadramentos diferentes (rosto, arma, paisagem, detalhe): o Disco Solar e a cidade de Shurima são os mais frequentes. A repetição é maior onde a letra pede panoramas, como nos refrões. Mais artes de Shurima (por exemplo, mais ruínas, o Disco Solar em outras fases, ou outras skins dos campeões) deixariam a montagem mais variada.
+O clipe tem 4 min 23 s e só 8 imagens. Por isso elas se repetem, em enquadramentos diferentes (rosto, arma, paisagem, detalhe): o Disco Solar e a cidade de Shurima são os mais frequentes. A repetição é maior onde a letra pede panoramas, como nos refrões. Mais artes de Shurima (por exemplo, mais ruínas, o Disco Solar em outras fases, ou outras skins dos campeões) deixariam a montagem mais variada.

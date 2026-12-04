@@ -1,399 +1,407 @@
 1
-00:00:08,780 --> 00:00:14,180
-Sob a areia existe uma história...
+00:00:22,060 --> 00:00:24,160
+Onde o Sol beija o chão,
 
 2
-00:00:14,480 --> 00:00:18,460
-Sob as ruínas, uma promessa...
+00:00:24,460 --> 00:00:26,880
+Nasce um reino de esplendor.
 
 3
-00:00:18,760 --> 00:00:24,320
-E mesmo que o mundo tenha esquecido...
+00:00:27,180 --> 00:00:28,540
+Shurima ergue seu brasão,
 
 4
-00:00:24,620 --> 00:00:28,240
-Shurima ainda respira!
+00:00:28,840 --> 00:00:31,060
+Sob o Disco do Criador.
 
 5
-00:00:28,540 --> 00:00:31,300
-Onde o sol toca a terra, nasceu uma nação,
+00:00:31,360 --> 00:00:33,480
+Suas torres contra o céu,
 
 6
-00:00:31,600 --> 00:00:33,580
-Ergueu suas muralhas, construiu seu brasão.
+00:00:33,780 --> 00:00:35,960
+Seu ouro a reluzir.
 
 7
-00:00:33,880 --> 00:00:35,800
-O Disco Solar brilhava acima do altar,
+00:00:36,260 --> 00:00:38,080
+Pelo Disco, os escolhidos
 
 8
-00:00:36,100 --> 00:00:38,840
-E os escolhidos subiam para além do mortal.
+00:00:38,380 --> 00:00:40,120
+Viam seu poder surgir.
 
 9
-00:00:39,140 --> 00:00:40,360
-Ascensão era glória, poder divinal,
+00:00:40,420 --> 00:00:42,420
+Mas havia escravidão,
 
 10
-00:00:40,660 --> 00:00:43,340
-Mas por trás dos palácios havia um preço desigual.
+00:00:42,720 --> 00:00:44,740
+Mesmo em meio à riqueza.
 
 11
-00:00:43,640 --> 00:00:45,640
-Um príncipe prometia quebrar as correntes,
+00:00:45,040 --> 00:00:46,660
+Azir nasceu entre os reis,
 
 12
-00:00:45,940 --> 00:00:48,520
-Enquanto um escravo sonhava ser livre entre os viventes.
+00:00:46,960 --> 00:00:49,560
+Xerath, preso à correnteza.
 
 13
-00:00:48,820 --> 00:00:50,960
-Azir e Xerath, unidos pelo passado,
+00:00:49,860 --> 00:00:51,500
+Dois destinos lado a lado,
 
 14
-00:00:51,260 --> 00:00:53,280
-Um nasceu no trono, outro nasceu acorrentado.
+00:00:51,800 --> 00:00:53,900
+Uma amizade improvável.
 
 15
-00:00:53,580 --> 00:00:55,260
-A promessa de liberdade parecia tão real,
+00:00:54,200 --> 00:00:56,040
+Um juramento foi firmado:
 
 16
-00:00:55,560 --> 00:00:57,840
-Mas o poder muda o destino de um império colossal.
+00:00:56,340 --> 00:00:58,800
+Liberdade inegociável.
 
 17
-00:00:58,140 --> 00:01:00,740
-No dia da Ascensão, a esperança se partiu,
+00:00:59,100 --> 00:01:00,840
+Quando Azir enfim declarou
 
 18
-00:01:01,040 --> 00:01:03,100
-A traição abriu feridas, a cidade sucumbiu.
+00:01:01,140 --> 00:01:03,520
+Que ninguém mais seria cativo,
 
 19
-00:01:03,400 --> 00:01:05,200
-O trono virou poeira, o céu escureceu,
+00:01:03,820 --> 00:01:06,060
+Xerath viu chegar sua chance,
 
 20
-00:01:05,500 --> 00:01:08,620
-E aquilo que era eterno sob a areia se perdeu.
+00:01:06,360 --> 00:01:08,080
+Mas escolheu outro destino.
 
 21
-00:01:08,920 --> 00:01:11,000
-Mas o tempo não apagou
+00:01:08,380 --> 00:01:10,420
+O Sol brilhou,
 
 22
-00:01:11,300 --> 00:01:13,600
-O que a história escreveu.
+00:01:10,720 --> 00:01:12,560
+A terra tremeu.
 
 23
-00:01:13,900 --> 00:01:15,740
-Pode o mundo esquecer...
+00:01:12,860 --> 00:01:14,480
+O céu se partiu,
 
 24
-00:01:16,040 --> 00:01:18,660
-Mas o deserto não esqueceu!
+00:01:14,780 --> 00:01:17,620
+Shurima caiu!
 
 25
-00:01:18,960 --> 00:01:20,680
-SHURIMA! ERGUE DO CHÃO!
+00:01:17,920 --> 00:01:20,160
+SHURIMA! VAI SE ERGUER!
 
 26
-00:01:20,980 --> 00:01:23,320
-O SOL AINDA VIVE NO CORAÇÃO!
+00:01:20,460 --> 00:01:22,740
+DAS AREIAS, RENASCER!
 
 27
-00:01:23,620 --> 00:01:25,940
-CAIU! MAS NÃO SE RENDEU!
+00:01:23,040 --> 00:01:25,060
+SHURIMA! VAI BRILHAR!
 
 28
-00:01:26,240 --> 00:01:28,660
-O IMPÉRIO NÃO MORREU!
+00:01:25,360 --> 00:01:28,360
+NEM O TEMPO VAI APAGAR!
 
 29
-00:01:28,960 --> 00:01:30,580
-SHURIMA! OUÇA O CLAMOR!
+00:01:28,660 --> 00:01:29,720
+SHURIMA! VAI SE ERGUER!
 
 30
-00:01:30,880 --> 00:01:32,920
-NAS AREIAS AINDA EXISTE VALOR!
+00:01:30,020 --> 00:01:33,060
+DAS AREIAS, RENASCER!
 
 31
-00:01:33,220 --> 00:01:35,620
-SE O PASSADO SE PERDEU...
+00:01:33,360 --> 00:01:34,660
+SHURIMA! VAI BRILHAR!
 
 32
-00:01:35,920 --> 00:01:38,900
-O DESERTO NÃO ESQUECEU!
+00:01:34,960 --> 00:01:37,460
+NEM O TEMPO VAI APAGAR!
 
 33
-00:01:39,200 --> 00:01:41,020
-Nasus viu seu mundo desabar,
+00:01:37,760 --> 00:01:39,810
+No ritual da Ascensão,
 
 34
-00:01:41,320 --> 00:01:43,560
-Com Renekton ao seu lado, foi lutar.
+00:01:40,110 --> 00:01:42,440
+A traição se revelou.
 
 35
-00:01:43,860 --> 00:01:45,400
-Contra Xerath, a ameaça que restou,
+00:01:42,740 --> 00:01:43,740
+Xerath tomou o poder,
 
 36
-00:01:45,700 --> 00:01:48,380
-Mas a vitória teve um preço que o tempo revelou.
+00:01:44,040 --> 00:01:46,440
+E a cidade desabou.
 
 37
-00:01:48,680 --> 00:01:50,720
-Renekton ficou preso, consumido pela dor,
+00:01:46,740 --> 00:01:47,640
+Azir caiu, mas o Sol
 
 38
-00:01:51,020 --> 00:01:53,580
-Ao lado do inimigo, alimentando o rancor.
+00:01:47,900 --> 00:01:48,800
+Sua Ascensão concedeu.
 
 39
-00:01:53,880 --> 00:01:55,260
-Séculos de tormento distorceram sua visão,
+00:01:49,020 --> 00:01:49,920
+O império virou poeira,
 
 40
-00:01:55,560 --> 00:01:58,160
-E o irmão que o salvou virou alvo da acusação.
+00:01:50,100 --> 00:01:51,020
+E a areia o recebeu.
 
 41
-00:01:58,460 --> 00:02:00,840
-Nasus carrega a história, Renekton carrega a ferida,
+00:01:51,320 --> 00:01:52,400
+Quando a ameaça surgiu,
 
 42
-00:02:01,140 --> 00:02:03,320
-Dois irmãos separados por uma guerra sem saída.
+00:01:52,700 --> 00:01:53,780
+Dois irmãos foram lutar.
 
 43
-00:02:03,620 --> 00:02:05,540
-Um protege a memória, outro quer destruição,
+00:01:54,080 --> 00:01:54,980
+Nasus pensava cada golpe,
 
 44
-00:02:05,840 --> 00:02:08,320
-E o passado ainda pesa sobre aquela região.
+00:01:55,160 --> 00:01:56,400
+Renekton não ia recuar.
 
 45
-00:02:08,620 --> 00:02:10,920
-Mas longe das ruínas, uma herdeira caminhou,
+00:01:56,700 --> 00:01:57,880
+Para conter aquele mal,
 
 46
-00:02:11,220 --> 00:02:12,900
-Sivir, sangue antigo, sem saber o que guardou.
+00:01:58,180 --> 00:02:00,860
+Um deles ficou para trás.
 
 47
-00:02:13,200 --> 00:02:15,160
-Seu destino cruzou os restos de um império esquecido,
+00:02:01,160 --> 00:02:02,820
+Renekton prendeu-se a Xerath,
 
 48
-00:02:15,460 --> 00:02:18,160
-E o sangue que corria nela despertou o adormecido.
+00:02:03,120 --> 00:02:05,200
+Sem saber o que viria após.
 
 49
-00:02:18,460 --> 00:02:20,360
-Sob as dunas despertou
+00:02:05,500 --> 00:02:07,620
+Séculos de escuridão,
 
 50
-00:02:20,660 --> 00:02:22,560
-Quem um dia governou.
+00:02:07,920 --> 00:02:09,960
+Uma prisão sem saída.
 
 51
-00:02:22,860 --> 00:02:25,000
-O sol voltou a brilhar...
+00:02:10,260 --> 00:02:12,240
+Xerath envenenou sua mente,
 
 52
-00:02:25,300 --> 00:02:28,300
-Mas será que vai bastar?
+00:02:12,540 --> 00:02:14,660
+Corrompendo sua memória e vida.
 
 53
-00:02:28,600 --> 00:02:29,940
-SHURIMA! ERGUE DO CHÃO!
+00:02:14,960 --> 00:02:16,860
+Disse que Nasus o abandonou,
 
 54
-00:02:30,240 --> 00:02:32,560
-O SOL AINDA VIVE NO CORAÇÃO!
+00:02:17,160 --> 00:02:18,820
+Que o irmão o deixou morrer.
 
 55
-00:02:32,860 --> 00:02:35,280
-CAIU! MAS NÃO SE RENDEU!
+00:02:19,120 --> 00:02:21,600
+E o escudo que um dia o protegeu
 
 56
-00:02:35,580 --> 00:02:37,900
-O IMPÉRIO NÃO MORREU!
+00:02:21,900 --> 00:02:24,400
+Virou a força que o fez temer.
 
 57
-00:02:38,200 --> 00:02:39,820
-SHURIMA! OUÇA O CLAMOR!
+00:02:24,700 --> 00:02:26,520
+SHURIMA! VAI SE ERGUER!
 
 58
-00:02:40,120 --> 00:02:42,220
-NAS AREIAS AINDA EXISTE VALOR!
+00:02:26,820 --> 00:02:29,060
+DAS AREIAS, RENASCER!
 
 59
-00:02:42,520 --> 00:02:44,940
-SE O PASSADO SE PERDEU...
+00:02:29,360 --> 00:02:31,280
+SHURIMA! VAI BRILHAR!
 
 60
-00:02:45,240 --> 00:02:47,720
-O DESERTO NÃO ESQUECEU!
+00:02:31,580 --> 00:02:33,800
+NEM O TEMPO VAI APAGAR!
 
 61
-00:02:48,020 --> 00:02:49,560
-Azir voltou, mas o mundo já mudou,
+00:02:34,100 --> 00:02:35,980
+SHURIMA! VAI SE ERGUER!
 
 62
-00:02:49,860 --> 00:02:52,200
-O império que ele conhecia há muito se apagou.
+00:02:36,280 --> 00:02:38,480
+DAS AREIAS, RENASCER!
 
 63
-00:02:52,500 --> 00:02:54,380
-Quer erguer suas torres, devolver a grandeza,
+00:02:38,780 --> 00:02:40,700
+SHURIMA! VAI BRILHAR!
 
 64
-00:02:54,680 --> 00:02:56,900
-Mas um povo não se reconstrói somente com nobreza.
+00:02:41,000 --> 00:02:43,860
+NEM O TEMPO VAI APAGAR!
 
 65
-00:02:57,200 --> 00:02:59,540
-Xerath ainda é a sombra que ameaça o amanhecer,
+00:02:44,160 --> 00:02:46,200
+Milênios sob o deserto,
 
 66
-00:02:59,840 --> 00:03:02,020
-Um poder sem limites que não aceita perecer.
+00:02:46,500 --> 00:02:48,420
+O silêncio tomou o lugar.
 
 67
-00:03:02,320 --> 00:03:04,640
-Renekton segue perdido, preso à própria prisão,
+00:02:48,720 --> 00:02:50,120
+Restaram ruínas e lendas,
 
 68
-00:03:04,940 --> 00:03:06,200
-E Nasus ainda espera encontrar seu irmão.
+00:02:50,420 --> 00:02:53,420
+De um povo que o tempo quis apagar.
 
 69
-00:03:06,500 --> 00:03:09,440
-E entre a areia e as pedras, outra voz vai surgir,
+00:02:53,720 --> 00:02:55,700
+Até que Sivir cruzou
 
 70
-00:03:09,740 --> 00:03:11,500
-Taliyah molda o caminho que escolheu construir.
+00:02:56,000 --> 00:02:57,920
+As ruínas do passado.
 
 71
-00:03:11,800 --> 00:03:13,900
-Não busca apenas um trono, nem viver de um passado,
+00:02:58,220 --> 00:03:00,120
+Seu sangue abriu o caminho,
 
 72
-00:03:14,200 --> 00:03:16,900
-Quer que o povo de Shurima tenha o próprio legado.
+00:03:00,420 --> 00:03:02,440
+Seu destino foi revelado.
 
 73
-00:03:17,200 --> 00:03:19,380
-São destinos diferentes sob o mesmo céu ardente,
+00:03:02,740 --> 00:03:03,640
+Não buscava uma coroa,
 
 74
-00:03:19,680 --> 00:03:21,140
-Reis, guerreiros e exilados, cada qual com sua frente.
+00:03:03,880 --> 00:03:04,780
+Nem sonhava em governar.
 
 75
-00:03:21,440 --> 00:03:24,400
-Não existe uma só resposta para o que a terra perdeu,
+00:03:04,960 --> 00:03:05,860
+Mas seu sangue despertou
 
 76
-00:03:24,700 --> 00:03:27,260
-Mas existe uma história que ninguém jamais venceu.
+00:03:06,040 --> 00:03:07,280
+Quem o tempo fez tombar.
 
 77
-00:03:27,560 --> 00:03:29,400
-Um quer recuperar...
+00:03:07,580 --> 00:03:08,480
+Azir voltou das areias,
 
 78
-00:03:29,700 --> 00:03:31,900
-Outro quer se libertar...
+00:03:08,460 --> 00:03:09,360
+O Disco voltou a brilhar.
 
 79
-00:03:32,200 --> 00:03:34,400
-Há quem viva pelo trono...
+00:03:09,620 --> 00:03:10,520
+Nasus viu seu antigo rei,
 
 80
-00:03:34,700 --> 00:03:36,780
-E quem só queira um lar...
+00:03:10,660 --> 00:03:11,960
+E o passado veio cobrar.
 
 81
-00:03:37,080 --> 00:03:39,440
-O passado chama os nomes,
+00:03:12,260 --> 00:03:14,400
+Mas Xerath ainda ameaça,
 
 82
-00:03:39,740 --> 00:03:41,720
-O futuro quer nascer.
+00:03:14,700 --> 00:03:16,480
+Sua ambição não terminou.
 
 83
-00:03:42,020 --> 00:03:44,540
-Shurima não é só memória...
+00:03:16,780 --> 00:03:18,160
+Renekton segue perdido,
 
 84
-00:03:44,840 --> 00:03:47,260
-É aquilo que ainda pode ser!
+00:03:18,460 --> 00:03:20,440
+E o rancor que o consumiu ficou.
 
 85
-00:03:47,560 --> 00:03:49,140
-SHURIMA! ERGUE DO CHÃO!
+00:03:20,740 --> 00:03:23,080
+Shurima é mais que um rei,
 
 86
-00:03:49,440 --> 00:03:51,760
-O SOL AINDA VIVE NO CORAÇÃO!
+00:03:23,380 --> 00:03:25,040
+Mais que um trono ou poder.
 
 87
-00:03:52,060 --> 00:03:54,440
-CAIU! MAS NÃO SE RENDEU!
+00:03:25,340 --> 00:03:27,760
+É a terra, é seu povo,
 
 88
-00:03:54,740 --> 00:03:57,040
-O IMPÉRIO NÃO MORREU!
+00:03:28,060 --> 00:03:30,020
+É a história a renascer.
 
 89
-00:03:57,340 --> 00:03:59,000
-SHURIMA! OUÇA O CLAMOR!
+00:03:30,320 --> 00:03:32,420
+Há quem queira o passado,
 
 90
-00:03:59,300 --> 00:04:01,400
-NAS AREIAS AINDA EXISTE VALOR!
+00:03:32,720 --> 00:03:34,640
+Há quem tema o que virá.
 
 91
-00:04:01,700 --> 00:04:04,280
-SE O PASSADO SE PERDEU...
+00:03:34,940 --> 00:03:37,000
+Mas ninguém ergue um império
 
 92
-00:04:04,580 --> 00:04:07,680
-O DESERTO NÃO ESQUECEU!
+00:03:37,300 --> 00:03:40,900
+Sem ouvir quem nele está.
 
 93
-00:04:07,980 --> 00:04:13,340
-O IMPÉRIO NÃO MORREU!
+00:03:43,400 --> 00:03:44,580
+SHURIMA! VAI SE ERGUER!
 
 94
-00:04:13,640 --> 00:04:17,580
-O DESERTO NÃO ESQUECEU!
+00:03:44,880 --> 00:03:47,700
+DAS AREIAS, RENASCER!
 
 95
-00:04:17,880 --> 00:04:23,550
-O IMPÉRIO NÃO MORREU!
+00:03:48,000 --> 00:03:49,280
+SHURIMA! VAI BRILHAR!
 
 96
-00:04:23,780 --> 00:04:27,700
-SHURIMA AINDA NÃO SE RENDEU!
+00:03:49,580 --> 00:03:52,080
+NEM O TEMPO VAI APAGAR!
 
 97
-00:04:31,980 --> 00:04:34,100
-Sob a areia...
+00:03:52,380 --> 00:03:53,800
+SHURIMA! OUÇA O CLAMOR!
 
 98
-00:04:34,400 --> 00:04:36,560
-Uma história.
+00:03:54,100 --> 00:03:56,120
+TERRA DE GLÓRIA E DOR!
 
 99
-00:04:36,860 --> 00:04:38,060
-Sob o sol...
+00:03:56,420 --> 00:03:58,320
+DAS RUÍNAS VAI SURGIR,
 
 100
-00:04:38,360 --> 00:04:44,060
-Shurima.
+00:03:58,620 --> 00:04:02,600
+UM NOVO SOL VAI SE ABRIR!
+
+101
+00:04:08,060 --> 00:04:16,000
+O deserto não esqueceu...
+
+102
+00:04:19,360 --> 00:04:21,500
+Shurima despertou.

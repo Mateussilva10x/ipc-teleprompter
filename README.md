@@ -1,8 +1,8 @@
 # SHURIMA — O Império Não Morreu — ATLAS SONORO (videoclipe)
 
-Branch apenas para download do videoclipe.
+Branch apenas para download do videoclipe. Esta é a versão com a música final e a letra nova.
 
-- **Vídeo:** `SHURIMA_-_O_Imperio_Nao_Morreu_-_Atlas_Sonoro_1080p.mp4` (1920×1080 Full HD, 30 fps, H.264, áudio AAC 320 kbps, 4:40, ~186 MB)
+- **Vídeo:** `SHURIMA_-_O_Imperio_Nao_Morreu_-_Atlas_Sonoro_1080p.mp4` (1920×1080 Full HD, 30 fps, H.264 em qualidade máxima, ~21,8 Mbps, áudio AAC 320 kbps, 4:23, ~727 MB)
 - **Legenda:** `SHURIMA_-_letra.srt`
 - **Relatórios:** `RELATORIO_TECNICO.md`, `RELATORIO_IMAGENS.md`, `tabela_secoes.md`
 
